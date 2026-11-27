@@ -35,7 +35,7 @@ void draw() {
 
 textSize(16);
 
-text("Current Graph: " + currentGraph, 300, 80);
+text("Press 1 = Steps   2 = Distance   3 = Calories", 180, 80);
 
   for (int i = 0; i < DataItems.getRowCount(); i++)
   {
@@ -47,11 +47,8 @@ text("Current Graph: " + currentGraph, 300, 80);
 
     int calories = DataItems.getInt(i, "Energy (Calories burnt)");
 
-    float barHeight = map(steps, 0, 16000, 0, 350);
+    float barHeight = 0;
 
-    float distanceHeight = map(distance, 0, 15, 0, 350);
-
-    float caloriesHeight = map(calories, 0, 400, 0, 350);
 
     //adjusting graph size
     float graphWidth = 600;
@@ -60,27 +57,36 @@ text("Current Graph: " + currentGraph, 300, 80);
 
     float x = 100 + i * barWidth;
 
-    float smallBarWidth = barWidth / 3;
 
+if (currentGraph == 1) {
 
+  fill(0, 100, 255);
 
-    // Steps (blue)
-    fill(0, 100, 255);
-    rect(x, 500 - barHeight, smallBarWidth, barHeight);
+  barHeight = map(steps, 0, 16000, 0, 350);
 
-    // Distance (orange)
-    fill(255, 165, 0);
-    rect(x + smallBarWidth,
-      500 - distanceHeight,
-      smallBarWidth,
-      distanceHeight);
+  rect(x, 500 - barHeight, barWidth, barHeight);
 
-    // Calories (red)
-    fill(255, 0, 0);
-    rect(x + (smallBarWidth * 2),
-      500 - caloriesHeight,
-      smallBarWidth,
-      caloriesHeight);
+}
+
+else if (currentGraph == 2) {
+
+  fill(255, 165, 0);
+
+  barHeight = map(distance, 0, 15, 0, 350);
+
+  rect(x, 500 - barHeight, barWidth, barHeight);
+
+}
+
+else if (currentGraph == 3) {
+
+  fill(255, 0, 0);
+
+  barHeight = map(calories, 0, 400, 0, 350);
+
+  rect(x, 500 - barHeight, barWidth, barHeight);
+
+}
 
 
     if (mouseX > x && mouseX < x + barWidth && mouseY > 500 - barHeight && mouseY < 500) {
@@ -103,7 +109,18 @@ text("Current Graph: " + currentGraph, 300, 80);
 
 
     textSize(24);
-    text("Daily Steps", 300, 50);
+    
+if(currentGraph == 1) {
+  text("Daily Steps", 300, 50);
+}
+
+else if(currentGraph == 2) {
+  text("Distance Travelled", 250, 50);
+}
+
+else if(currentGraph == 3) {
+  text("Calories Burned", 270, 50);
+}
 
     fill(0, 100, 255);
   }
