@@ -1,6 +1,6 @@
 
 Table DataItems;
-
+int currentGraph = 1; //steps graph
 
 void setup() {
   size(800, 600);
@@ -33,6 +33,9 @@ void draw() {
 
   fill(0, 100, 255);
 
+textSize(16);
+
+text("Current Graph: " + currentGraph, 300, 80);
 
   for (int i = 0; i < DataItems.getRowCount(); i++)
   {
@@ -104,4 +107,20 @@ void draw() {
 
     fill(0, 100, 255);
   }
+}
+
+void keyPressed() {
+
+  if (key == '1') {
+    currentGraph = 1;
+  }
+
+  if (key == '2') {
+    currentGraph = 2;
+  }
+
+  if (key == '3') {
+    currentGraph = 3;
+  }
+
 }
