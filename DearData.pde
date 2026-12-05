@@ -2,14 +2,41 @@
 Table DataItems;
 int currentGraph = 1; //steps graph
 
+int maxSteps = 0;
+float maxDistance = 0;
+int maxCalories = 0;
+
+
 void setup() {
   size(800, 600);
 
 
   DataItems = loadTable("DataItems.csv", "header");
 
-  println(DataItems.getRowCount());
+  println(DataItems.getRowCount()); //biggest data value
+  
+  for(int i = 0; i < DataItems.getRowCount(); i++) {
+
+  int steps = DataItems.getInt(i, "Daily steps");
+  float distance = DataItems.getFloat(i, "Distance (km)");
+  int calories = DataItems.getInt(i, "Energy (Calories burnt)");
+
+  if(steps > maxSteps) {
+    maxSteps = steps;
+  }
+
+  if(distance > maxDistance) {
+    maxDistance = distance;
+  }
+
+  if(calories > maxCalories) {
+    maxCalories = calories;
+  }
+
 }
+  
+}
+
 
 void draw() {
   //add creative background + theme later
@@ -24,11 +51,35 @@ void draw() {
 
   textSize(10);
 
+ if (currentGraph == 1) {
+
   text("0", 70, 500);
   text("4000", 60, 410);
   text("8000", 60, 325);
   text("12000", 50, 240);
   text("16000", 50, 155);
+
+}
+
+else if (currentGraph == 2) {
+
+  text("0", 70, 500);
+  text("4", 70, 410);
+  text("8", 70, 325);
+  text("12", 65, 240);
+  text("16", 65, 155);
+
+}
+
+else if (currentGraph == 3) {
+
+  text("0", 70, 500);
+  text("100", 55, 410);
+  text("200", 55, 325);
+  text("300", 55, 240);
+  text("400", 55, 155);
+
+}
 
 
   fill(0, 100, 255);
@@ -62,7 +113,7 @@ if (currentGraph == 1) {
 
   fill(0, 100, 255);
 
-  barHeight = map(steps, 0, 16000, 0, 350);
+  barHeight = map(steps, 0, maxSteps, 0, 350);
 
   rect(x, 500 - barHeight, barWidth, barHeight);
 
@@ -72,7 +123,7 @@ else if (currentGraph == 2) {
 
   fill(255, 165, 0);
 
-  barHeight = map(distance, 0, 15, 0, 350);
+  barHeight = map(distance, 0, maxDistance, 0, 350);
 
   rect(x, 500 - barHeight, barWidth, barHeight);
 
@@ -82,18 +133,29 @@ else if (currentGraph == 3) {
 
   fill(255, 0, 0);
 
-  barHeight = map(calories, 0, 400, 0, 350);
+  barHeight = map(calories, 0, maxCalories, 0, 350);
 
   rect(x, 500 - barHeight, barWidth, barHeight);
 
 }
 
+if (mouseX > x && mouseX < x + barWidth && mouseY > 500 - barHeight && mouseY < 500) {
 
-    if (mouseX > x && mouseX < x + barWidth && mouseY > 500 - barHeight && mouseY < 500) {
+  fill(0);
 
-      fill(0);
-      text(steps + " steps", x, 480 - barHeight);
-    }
+  if(currentGraph == 1) {
+    text(steps + " steps", 550,120);
+  }
+
+  else if(currentGraph == 2) {
+    text(distance + " km", 550,120);
+  }
+
+  else if(currentGraph == 3) {
+    text(calories + " calories", 550,120);
+  }
+
+}
 
     fill(0);
 
