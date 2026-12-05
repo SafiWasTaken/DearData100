@@ -1,7 +1,8 @@
 
 Table DataItems;
-int currentGraph = 1; //steps graph
+FitnessDay[] days;
 
+int currentGraph = 1; //steps graph
 int maxSteps = 0;
 float maxDistance = 0;
 int maxCalories = 0;
@@ -12,6 +13,19 @@ void setup() {
 
 
   DataItems = loadTable("DataItems.csv", "header");
+  days = new FitnessDay[DataItems.getRowCount()];
+  for(int i = 0; i < DataItems.getRowCount(); i++) {
+
+  String date = DataItems.getString(i, "Date");
+  int steps = DataItems.getInt(i, "Daily steps");
+  float distance = DataItems.getFloat(i, "Distance (km)");
+  int calories = DataItems.getInt(i, "Energy (Calories burnt)");
+
+  days[i] = new FitnessDay(date, steps, distance, calories);
+
+}
+  
+  
 
   println(DataItems.getRowCount()); //biggest data value
   
@@ -91,12 +105,12 @@ text("Press 1 = Steps   2 = Distance   3 = Calories", 180, 80);
   for (int i = 0; i < DataItems.getRowCount(); i++)
   {
 
+  int steps = days[i].steps;
 
-    int steps = DataItems.getInt(i, "Daily steps");
+  float distance = days[i].distance;
 
-    float distance = DataItems.getFloat(i, "Distance (km)");
-
-    int calories = DataItems.getInt(i, "Energy (Calories burnt)");
+  int calories = days[i].calories;
+  
 
     float barHeight = 0;
 
