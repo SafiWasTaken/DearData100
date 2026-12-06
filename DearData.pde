@@ -2,14 +2,21 @@
 Table DataItems;
 FitnessDay[] days;
 
+Button stepsButton;
+Button distanceButton;
+Button caloriesButton;
+
 int currentGraph = 1; //steps graph
 int maxSteps = 0;
 float maxDistance = 0;
 int maxCalories = 0;
+int graphMaxSteps = 20000;
+float graphMaxDistance = 12;
+int graphMaxCalories = 500;
 
 
 void setup() {
-  size(800, 600);
+  size(1000, 600);
 
 
   DataItems = loadTable("DataItems.csv", "header");
@@ -49,6 +56,12 @@ void setup() {
 
 }
   
+  stepsButton = new Button(180, 80, 100, 40, "Steps");
+
+  distanceButton = new Button(320, 80, 100, 40, "Distance");
+
+  caloriesButton = new Button(460, 80, 100, 40, "Calories");
+  
 }
 
 
@@ -57,6 +70,45 @@ void draw() {
 
 
   background(255);
+  
+  fill(240);
+
+rect(730, 100, 240, 300);
+fill(0);
+textSize(18);
+text("DATA SUMMARY", 790, 130);
+textSize(12);
+text("Current View:", 760, 180);
+
+if(currentGraph == 1) {
+  text("Steps", 760, 200);
+}
+
+else if(currentGraph == 2) {
+  text("Distance", 760, 200);
+}
+
+else if(currentGraph == 3) {
+  text("Calories", 760, 200);
+}
+text("Total Days:", 760, 250);
+
+text(DataItems.getRowCount(), 760, 270);
+
+
+text("Highest Value:", 760, 320);
+if(currentGraph == 1) {
+  text(maxSteps, 760, 340);
+}
+
+else if(currentGraph == 2) {
+  text(maxDistance + " km", 760, 340);
+}
+
+else if(currentGraph == 3) {
+  text(maxCalories, 760, 340);
+}
+
 
   line(100, 500, 700, 500);
   line(100, 500, 100, 100);
@@ -68,30 +120,31 @@ void draw() {
  if (currentGraph == 1) {
 
   text("0", 70, 500);
-  text("4000", 60, 410);
-  text("8000", 60, 325);
-  text("12000", 50, 240);
-  text("16000", 50, 155);
+  text("5000", 55, 410);
+  text("10000", 45, 325);
+  text("15000", 45, 240);
+  text("20000", 45, 155);
 
 }
 
 else if (currentGraph == 2) {
 
   text("0", 70, 500);
-  text("4", 70, 410);
-  text("8", 70, 325);
-  text("12", 65, 240);
-  text("16", 65, 155);
+  text("3", 70, 410);
+  text("6", 70, 325);
+  text("9", 70, 240);
+  text("12", 65, 155);
 
 }
 
 else if (currentGraph == 3) {
 
   text("0", 70, 500);
-  text("100", 55, 410);
-  text("200", 55, 325);
-  text("300", 55, 240);
-  text("400", 55, 155);
+  text("100", 55, 430);
+  text("200", 55, 360);
+  text("300", 55, 290);
+  text("400", 55, 220);
+  text("500", 55,150);
 
 }
 
@@ -100,7 +153,9 @@ else if (currentGraph == 3) {
 
 textSize(16);
 
-text("Press 1 = Steps   2 = Distance   3 = Calories", 180, 80);
+stepsButton.display();
+distanceButton.display();
+caloriesButton.display();
 
   for (int i = 0; i < DataItems.getRowCount(); i++)
   {
@@ -127,7 +182,7 @@ if (currentGraph == 1) {
 
   fill(0, 100, 255);
 
-  barHeight = map(steps, 0, maxSteps, 0, 350);
+  barHeight = map(steps, 0, graphMaxSteps, 0, 350);
 
   rect(x, 500 - barHeight, barWidth, barHeight);
 
@@ -137,7 +192,7 @@ else if (currentGraph == 2) {
 
   fill(255, 165, 0);
 
-  barHeight = map(distance, 0, maxDistance, 0, 350);
+  barHeight = map(distance, 0, graphMaxDistance, 0, 350);
 
   rect(x, 500 - barHeight, barWidth, barHeight);
 
@@ -147,7 +202,7 @@ else if (currentGraph == 3) {
 
   fill(255, 0, 0);
 
-  barHeight = map(calories, 0, maxCalories, 0, 350);
+  barHeight = map(calories, 0, graphMaxCalories, 0, 350);
 
   rect(x, 500 - barHeight, barWidth, barHeight);
 
@@ -202,17 +257,17 @@ else if(currentGraph == 3) {
   }
 }
 
-void keyPressed() {
+void mousePressed() {
 
-  if (key == '1') {
+  if(stepsButton.isClicked()) {
     currentGraph = 1;
   }
 
-  if (key == '2') {
+  if(distanceButton.isClicked()) {
     currentGraph = 2;
   }
 
-  if (key == '3') {
+  if(caloriesButton.isClicked()) {
     currentGraph = 3;
   }
 
