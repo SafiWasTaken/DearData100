@@ -13,6 +13,11 @@ int maxCalories = 0;
 int graphMaxSteps = 20000;
 float graphMaxDistance = 12;
 int graphMaxCalories = 500;
+String selectedDay = "None";
+String selectedValue = "Hover over a bar";
+
+boolean showDashboard = false;
+
 
 
 void setup() {
@@ -71,9 +76,13 @@ void draw() {
 
   background(255);
   
+  if(showDashboard) {
+
+  // dashboard
+
   fill(240);
 
-rect(730, 100, 240, 300);
+rect(730, 100, 240, 400);
 fill(0);
 textSize(18);
 text("DATA SUMMARY", 790, 130);
@@ -109,13 +118,24 @@ else if(currentGraph == 3) {
   text(maxCalories, 760, 340);
 }
 
+//dashboard 
+text("Selected Day:", 760, 390);
+
+text(selectedDay, 760, 410); 
+
+text("Selected Value:", 760, 450);
+
+text(selectedValue, 760, 470); 
+  }
 
   line(100, 500, 700, 500);
   line(100, 500, 100, 100);
+  
 
   fill(0);
 
   textSize(10);
+  
 
  if (currentGraph == 1) {
 
@@ -213,15 +233,19 @@ if (mouseX > x && mouseX < x + barWidth && mouseY > 500 - barHeight && mouseY < 
   fill(0);
 
   if(currentGraph == 1) {
-    text(steps + " steps", 550,120);
+selectedDay = "Day" + (i + 1);
+selectedValue = steps + "steps";
   }
 
   else if(currentGraph == 2) {
-    text(distance + " km", 550,120);
+selectedDay = "Day" + (i + 1);
+selectedValue = distance + "km";
+
   }
 
   else if(currentGraph == 3) {
-    text(calories + " calories", 550,120);
+selectedDay = "Day " + (i + 1);
+selectedValue = calories + " calories";
   }
 
 }
@@ -259,6 +283,7 @@ else if(currentGraph == 3) {
 
 void mousePressed() {
 
+  
   if(stepsButton.isClicked()) {
     currentGraph = 1;
   }
@@ -269,6 +294,25 @@ void mousePressed() {
 
   if(caloriesButton.isClicked()) {
     currentGraph = 3;
+  }
+
+}
+
+void keyPressed() {
+
+  if(key == '1') {
+    currentGraph = 1;
+  }
+
+  if(key == '2') {
+    currentGraph = 2;
+  }
+
+  if(key == '3') {
+    currentGraph = 3;
+  }
+    if(key == 'd' || key == 'D') {
+    showDashboard = !showDashboard;
   }
 
 }
