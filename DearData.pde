@@ -74,7 +74,23 @@ void draw() {
   //add creative background + theme later
 
 
-  background(255);
+if (currentGraph == 1) {
+
+  background(220, 235, 255);
+
+}
+
+else if (currentGraph == 2) {
+
+  background(220, 255, 220);
+
+}
+
+else if (currentGraph == 3) {
+
+  background(255, 235, 220);
+
+}
   
   if(showDashboard) {
 
