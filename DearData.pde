@@ -71,7 +71,7 @@ void setup() {
 
 
 void draw() {
-  //add creative background + theme later
+  //add themed background later
 
 
 if (currentGraph == 1) {
@@ -82,7 +82,7 @@ if (currentGraph == 1) {
 
 else if (currentGraph == 2) {
 
-  background(220, 255, 220);
+  background(255, 219, 187);
 
 }
 
@@ -116,9 +116,9 @@ else if(currentGraph == 2) {
 else if(currentGraph == 3) {
   text("Calories", 760, 200);
 }
-text("Total Days:", 760, 250);
+text("Total Days:" , 760, 250);
 
-text(DataItems.getRowCount(), 760, 270);
+text(DataItems.getRowCount() -7, 760, 270);
 
 
 text("Highest Value:", 760, 320);
@@ -269,14 +269,19 @@ selectedValue = calories + " calories";
     fill(0);
 
 
-    //add a proper x and y headings!
+    //proper x and y axis added
 
     textSize(10);
-    if (i == 0 || (i +1) % 5 ==0) {
+if(i == 0 ||
+   i == 20 ||
+   i == 40 ||
+   i == 60 ||
+   i == 80 ||
+   i == 100) {
 
-      text("Day" + (i + 1), x, 520);
-    }
+  text("Day " + (i ), x -13, 520);
 
+}
 
 
     textSize(24);
